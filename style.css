@@ -1,0 +1,869 @@
+/* ===== レトロゲーム風 基本設定 ===== */
+:root {
+    --pixel-black: #1a1c2c;
+    --pixel-dark: #5d275d;
+    --pixel-purple: #b13e53;
+    --pixel-red: #ef7d57;
+    --pixel-orange: #ffcd75;
+    --pixel-yellow: #f4f4f4;
+    --pixel-green: #38b764;
+    --pixel-dark-green: #257179;
+    --pixel-blue: #29366f;
+    --pixel-light-blue: #3b5dc9;
+    --pixel-cyan: #41a6f6;
+    --pixel-white: #f4f4f4;
+    --pixel-gray: #94b0c2;
+    --pixel-brown: #73eff7;
+    
+    --shadow-pixel: 4px 4px 0px rgba(0,0,0,0.5);
+    --border-pixel: 4px solid #1a1c2c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DotGothic16', sans-serif;
+    background-color: var(--pixel-blue);
+    background-image: 
+        linear-gradient(45deg, #29366f 25%, transparent 25%),
+        linear-gradient(-45deg, #29366f 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1a1c2c 75%),
+        linear-gradient(-45deg, transparent 75%, #1a1c2c 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    min-height: 100vh;
+    color: var(--pixel-white);
+    image-rendering: pixelated;
+}
+
+/* ===== ピクセルフォント ===== */
+.pixel-title {
+    font-family: 'Press Start 2P', 'DotGothic16', cursive;
+    font-size: 1.5rem;
+    text-shadow: 4px 4px 0px var(--pixel-black);
+    color: var(--pixel-orange);
+    letter-spacing: 2px;
+}
+
+.pixel-subtitle {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 1.3rem;
+    color: var(--pixel-yellow);
+    text-shadow: 3px 3px 0px var(--pixel-black);
+}
+
+.pixel-text {
+    font-family: 'DotGothic16', sans-serif;
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.pixel-header {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 1.2rem;
+    color: var(--pixel-orange);
+    text-shadow: 2px 2px 0px var(--pixel-black);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.pixel-points {
+    font-family: 'Press Start 2P', 'DotGothic16', cursive;
+    color: var(--pixel-yellow);
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+/* ===== レトロボックス ===== */
+.retro-box {
+    background: linear-gradient(180deg, var(--pixel-dark-green) 0%, var(--pixel-blue) 100%);
+    border: var(--border-pixel);
+    border-radius: 0;
+    box-shadow: var(--shadow-pixel);
+    position: relative;
+}
+
+.retro-box::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+}
+
+.retro-frame {
+    background: linear-gradient(180deg, #3b5dc9 0%, #29366f 100%);
+    border: 6px solid var(--pixel-black);
+    padding: 30px;
+    box-shadow: 
+        inset 4px 4px 0px rgba(255,255,255,0.2),
+        8px 8px 0px rgba(0,0,0,0.5);
+}
+
+.pixel-line {
+    height: 4px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--pixel-orange),
+        var(--pixel-orange) 8px,
+        transparent 8px,
+        transparent 16px
+    );
+    margin: 20px 0;
+}
+
+/* ===== 画面制御 ===== */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 15px;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* ===== ログイン画面 ===== */
+#login-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#login-screen.active {
+    display: flex;
+}
+
+.login-content {
+    text-align: center;
+    animation: fadeInUp 0.5s ease;
+    max-width: 400px;
+    width: 95%;
+}
+
+.login-form {
+    margin: 20px 0;
+}
+
+#player-name {
+    width: 100%;
+    padding: 15px;
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 1.2rem;
+    border: var(--border-pixel);
+    background: var(--pixel-black);
+    color: var(--pixel-white);
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#player-name::placeholder {
+    color: var(--pixel-gray);
+}
+
+.description {
+    font-size: 1rem;
+    margin: 15px 0;
+    color: var(--pixel-cyan);
+}
+
+/* ===== ピクセルボタン ===== */
+.pixel-btn {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 1rem;
+    padding: 15px 25px;
+    background: linear-gradient(180deg, var(--pixel-green) 0%, #257179 100%);
+    color: var(--pixel-white);
+    border: var(--border-pixel);
+    cursor: pointer;
+    box-shadow: var(--shadow-pixel);
+    transition: all 0.1s;
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.pixel-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+.pixel-btn:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+}
+
+.pixel-btn-small {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 0.85rem;
+    padding: 10px 15px;
+    background: linear-gradient(180deg, var(--pixel-light-blue) 0%, var(--pixel-blue) 100%);
+    color: var(--pixel-white);
+    border: 3px solid var(--pixel-black);
+    cursor: pointer;
+    box-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+    transition: all 0.1s;
+}
+
+.pixel-btn-small:hover {
+    background: linear-gradient(180deg, var(--pixel-cyan) 0%, var(--pixel-light-blue) 100%);
+}
+
+.btn-login {
+    width: 100%;
+    font-size: 1.2rem;
+    background: linear-gradient(180deg, var(--pixel-red) 0%, var(--pixel-purple) 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(180deg, #b13e53 0%, #5d275d 100%) !important;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(180deg, #ef7d57 0%, #b13e53 100%) !important;
+}
+
+/* ===== 家族選択ボタン ===== */
+.family-members {
+    margin-top: 20px;
+}
+
+.family-members p {
+    color: var(--pixel-cyan);
+    margin-bottom: 15px;
+}
+
+.quick-login-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-quick-login {
+    font-size: 0.8rem;
+    padding: 12px 15px;
+}
+
+/* ===== ヘッダー ===== */
+.header, .retro-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background: linear-gradient(180deg, var(--pixel-dark-green) 0%, var(--pixel-blue) 100%);
+    border: var(--border-pixel);
+    margin-bottom: 15px;
+    box-shadow: var(--shadow-pixel);
+}
+
+.header h1 {
+    font-size: 1rem;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-points {
+    background: var(--pixel-black);
+    padding: 5px 12px;
+    border: 2px solid var(--pixel-orange);
+    font-size: 0.9rem;
+}
+
+.btn-logout {
+    background: linear-gradient(180deg, var(--pixel-gray) 0%, #5d6d7e 100%);
+}
+
+.btn-back {
+    background: linear-gradient(180deg, var(--pixel-gray) 0%, #5d6d7e 100%);
+    color: var(--pixel-white);
+    border: 3px solid var(--pixel-black);
+    padding: 8px 15px;
+    cursor: pointer;
+    font-family: 'DotGothic16', sans-serif;
+}
+
+/* ===== プログレス ===== */
+.progress, .pixel-progress {
+    background: var(--pixel-black);
+    padding: 8px 15px;
+    border: 2px solid var(--pixel-green);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: var(--pixel-green);
+}
+
+/* ===== リーダーボード ===== */
+.leaderboard-section {
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    background: var(--pixel-black);
+    border: 3px solid var(--pixel-dark-green);
+    transition: all 0.2s;
+}
+
+.leaderboard-item.current-user {
+    border-color: var(--pixel-orange);
+    background: linear-gradient(90deg, var(--pixel-blue) 0%, var(--pixel-black) 100%);
+}
+
+.leaderboard-item.rank-1 {
+    border-color: var(--pixel-yellow);
+    background: linear-gradient(90deg, #5d275d 0%, var(--pixel-black) 100%);
+}
+
+.leaderboard-item.rank-2 {
+    border-color: var(--pixel-gray);
+}
+
+.leaderboard-item.rank-3 {
+    border-color: var(--pixel-red);
+}
+
+.rank-badge {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+.player-name {
+    flex-grow: 1;
+    font-family: 'DotGothic16', sans-serif;
+}
+
+.player-points {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    color: var(--pixel-yellow);
+}
+
+/* ===== ナビゲーションボタン ===== */
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    flex-direction: column;
+}
+
+.btn-nav {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(180deg, var(--pixel-green) 0%, var(--pixel-dark-green) 100%);
+}
+
+.btn-secondary {
+    background: linear-gradient(180deg, var(--pixel-light-blue) 0%, var(--pixel-blue) 100%);
+}
+
+/* ===== ステージグリッド ===== */
+.stage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.stage-card {
+    background: linear-gradient(180deg, var(--pixel-dark-green) 0%, var(--pixel-blue) 100%);
+    border: var(--border-pixel);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-pixel);
+    transition: all 0.1s;
+    position: relative;
+}
+
+.stage-card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+.stage-card.completed {
+    background: linear-gradient(180deg, var(--pixel-green) 0%, var(--pixel-dark-green) 100%);
+    border-color: var(--pixel-yellow);
+}
+
+.stage-card.completed::after {
+    content: '★';
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: var(--pixel-yellow);
+    font-size: 1.2rem;
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.stage-icon {
+    font-size: 2.5rem;
+    margin-bottom: 8px;
+}
+
+.stage-name {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 0.9rem;
+    color: var(--pixel-white);
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.stage-floor {
+    font-size: 0.75rem;
+    color: var(--pixel-cyan);
+    margin-top: 5px;
+}
+
+.stage-progress {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    color: var(--pixel-orange);
+    margin-top: 8px;
+}
+
+/* ===== タスクリスト ===== */
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task-item {
+    background: linear-gradient(180deg, var(--pixel-dark-green) 0%, var(--pixel-blue) 100%);
+    border: var(--border-pixel);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    box-shadow: var(--shadow-pixel);
+    transition: all 0.1s;
+}
+
+.task-item:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+.task-item.completed {
+    background: linear-gradient(180deg, #257179 0%, #1a1c2c 100%);
+    opacity: 0.7;
+}
+
+.task-stamp {
+    width: 45px;
+    height: 45px;
+    background: var(--pixel-black);
+    border: 3px solid var(--pixel-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+}
+
+.task-item.completed .task-stamp {
+    border-color: var(--pixel-green);
+    color: var(--pixel-green);
+}
+
+.task-info {
+    flex-grow: 1;
+}
+
+.task-name {
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+    text-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.task-time {
+    font-size: 0.8rem;
+    color: var(--pixel-cyan);
+}
+
+.task-points {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.65rem;
+    color: var(--pixel-yellow);
+    background: var(--pixel-black);
+    padding: 5px 10px;
+    border: 2px solid var(--pixel-orange);
+}
+
+/* ===== 大ボス演出 ===== */
+.task-item.boss {
+    background: linear-gradient(180deg, #5d275d 0%, #1a1c2c 100%);
+    border: 4px solid var(--pixel-red);
+    animation: bossGlow 1s infinite;
+}
+
+.task-item.boss .task-name {
+    color: var(--pixel-red);
+}
+
+.task-item.boss .task-stamp {
+    border-color: var(--pixel-red);
+    animation: bossFlame 0.5s infinite;
+}
+
+.task-item.boss .task-points {
+    border-color: var(--pixel-red);
+    color: var(--pixel-red);
+    animation: blink 0.5s infinite;
+}
+
+.task-item.boss.completed {
+    animation: none;
+    border-color: var(--pixel-green);
+}
+
+.task-item.boss.completed .task-stamp {
+    animation: none;
+}
+
+.task-item.boss.completed .task-points {
+    animation: none;
+}
+
+@keyframes bossGlow {
+    0%, 100% { box-shadow: 0 0 10px var(--pixel-red), var(--shadow-pixel); }
+    50% { box-shadow: 0 0 20px var(--pixel-red), 0 0 30px var(--pixel-orange), var(--shadow-pixel); }
+}
+
+@keyframes bossFlame {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ===== 中ボス演出 ===== */
+.task-item.mid-boss {
+    background: linear-gradient(180deg, #29366f 0%, #1a1c2c 100%);
+    border: 4px solid var(--pixel-cyan);
+    animation: midBossGlow 1.5s infinite;
+}
+
+.task-item.mid-boss .task-name {
+    color: var(--pixel-cyan);
+}
+
+.task-item.mid-boss .task-stamp {
+    border-color: var(--pixel-cyan);
+    animation: midBossPulse 0.7s infinite;
+}
+
+.task-item.mid-boss .task-points {
+    border-color: var(--pixel-cyan);
+    color: var(--pixel-cyan);
+}
+
+.task-item.mid-boss.completed {
+    animation: none;
+    border-color: var(--pixel-green);
+}
+
+@keyframes midBossGlow {
+    0%, 100% { box-shadow: 0 0 8px var(--pixel-cyan), var(--shadow-pixel); }
+    50% { box-shadow: 0 0 15px var(--pixel-cyan), 0 0 20px var(--pixel-light-blue), var(--shadow-pixel); }
+}
+
+@keyframes midBossPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ===== モーダル ===== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    padding: 25px;
+    max-width: 380px;
+    width: 90%;
+    animation: zoomIn 0.2s ease;
+}
+
+.modal-content.boss {
+    border-color: var(--pixel-red);
+    background: linear-gradient(180deg, #5d275d 0%, #1a1c2c 100%);
+}
+
+.modal-content.boss h2 {
+    color: var(--pixel-red);
+}
+
+.modal-content.mid-boss {
+    border-color: var(--pixel-cyan);
+    background: linear-gradient(180deg, #29366f 0%, #1a1c2c 100%);
+}
+
+.modal-content.mid-boss h2 {
+    color: var(--pixel-cyan);
+}
+
+.task-details {
+    background: var(--pixel-black);
+    border: 3px solid var(--pixel-dark-green);
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+}
+
+.task-details p {
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-buttons .pixel-btn {
+    flex: 1;
+}
+
+.btn-complete {
+    background: linear-gradient(180deg, var(--pixel-green) 0%, var(--pixel-dark-green) 100%) !important;
+}
+
+/* ===== リセット入力 ===== */
+.reset-input {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    border: var(--border-pixel);
+    background: var(--pixel-black);
+    color: var(--pixel-white);
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 10px;
+}
+
+/* ===== 完了オーバーレイ ===== */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(56, 183, 100, 0.95);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.overlay.active {
+    display: flex;
+}
+
+.overlay.boss-defeat {
+    background: linear-gradient(135deg, #5d275d 0%, #b13e53 50%, #ef7d57 100%);
+}
+
+.overlay.mid-boss-defeat {
+    background: linear-gradient(135deg, #29366f 0%, #3b5dc9 50%, #41a6f6 100%);
+}
+
+.complete-content {
+    text-align: center;
+    animation: bounceIn 0.3s ease;
+}
+
+.complete-stamp {
+    font-size: 6rem;
+    margin-bottom: 15px;
+    animation: spin 0.5s ease;
+}
+
+.complete-content h2 {
+    margin-bottom: 15px;
+}
+
+.earned-points {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.btn-ok {
+    padding: 15px 50px;
+    font-size: 1.1rem;
+    background: var(--pixel-black);
+    color: var(--pixel-green);
+    border: var(--border-pixel);
+}
+
+/* ===== 履歴画面 ===== */
+.history-summary {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.summary-card {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+}
+
+.summary-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--pixel-cyan);
+    margin-bottom: 8px;
+}
+
+.summary-value {
+    font-size: 1.2rem;
+}
+
+.history-table-container {
+    padding: 15px;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.history-table th,
+.history-table td {
+    padding: 10px 8px;
+    text-align: left;
+    border-bottom: 2px solid var(--pixel-dark-green);
+}
+
+.history-table th {
+    color: var(--pixel-orange);
+    font-family: 'DotGothic16', sans-serif;
+}
+
+.history-table .points-cell {
+    color: var(--pixel-yellow);
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.65rem;
+}
+
+/* ===== エンディング画面 ===== */
+#ending-screen {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(180deg, #5d275d 0%, #29366f 100%);
+}
+
+#ending-screen.active {
+    display: flex;
+}
+
+.ending-content {
+    text-align: center;
+    animation: fadeInUp 0.5s ease;
+}
+
+.ending-content h1 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+}
+
+.ending-content h2 {
+    margin-bottom: 20px;
+}
+
+.ending-content p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+    color: var(--pixel-cyan);
+}
+
+.fireworks {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    animation: pulse 0.5s infinite;
+}
+
+.btn-restart {
+    background: linear-gradient(180deg, var(--pixel-green) 0%, var(--pixel-dark-green) 100%);
+}
+
+/* ===== アニメーション ===== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 480px) {
+    .pixel-title { font-size: 1.2rem; }
+    .pixel-subtitle { font-size: 1.1rem; }
+    .stage-grid { grid-template-columns: repeat(2, 1fr); }
+    .header { flex-wrap: wrap; gap: 8px; }
+    .quick-login-buttons { gap: 8px; }
+    .btn-quick-login { padding: 10px 12px; font-size: 0.75rem; }
+}

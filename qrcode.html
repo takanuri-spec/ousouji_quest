@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末井家 年末大掃除クエスト - QRコード</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Hiragino Sans', sans-serif;
+            background: linear-gradient(135deg, #29366f 0%, #1a1c2c 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #1a1c2c;
+            border: 6px solid #ffcd75;
+            padding: 40px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ffcd75;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        h2 {
+            color: #41a6f6;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .qrcode-box {
+            background: white;
+            padding: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .qrcode-box img {
+            display: block;
+        }
+
+        .url {
+            color: #38b764;
+            font-size: 1.1rem;
+            word-break: break-all;
+            background: #29366f;
+            padding: 15px;
+            border: 3px solid #257179;
+            margin-bottom: 20px;
+        }
+
+        .instructions {
+            color: #94b0c2;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            text-align: left;
+            background: #29366f;
+            padding: 15px;
+            border: 3px solid #257179;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+            margin-left: 20px;
+        }
+
+        .note {
+            color: #ef7d57;
+            font-size: 0.85rem;
+            margin-top: 20px;
+        }
+
+        .btn-print {
+            margin-top: 20px;
+            padding: 15px 30px;
+            font-size: 1rem;
+            background: #38b764;
+            color: white;
+            border: 4px solid #1a1c2c;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-print:hover {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                border-color: #333;
+                box-shadow: none;
+            }
+
+            .btn-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🏠 末井家 年末大掃除クエスト</h1>
+        <h2>📱 スマホでアクセス</h2>
+
+        <div class="qrcode-box">
+            <img id="qrcode" src="" alt="QRコード" width="250" height="250">
+        </div>
+
+        <div class="url">http://192.168.10.102:5500</div>
+
+        <div class="instructions">
+            <strong>📋 使い方：</strong>
+            <ol>
+                <li>スマホのカメラでQRコードを読み取る</li>
+                <li>表示されたURLをタップ</li>
+                <li>名前を選んでゲーム開始！</li>
+            </ol>
+        </div>
+
+        <p class="note">⚠️ PCとスマホが同じWi-Fiに接続されている必要があります</p>
+
+        <button class="btn-print" onclick="window.print()">🖨️ 印刷する</button>
+    </div>
+
+    <script>
+        // アクセスURL
+        const appUrl = 'http://192.168.10.102:5500';
+
+        // QR Server APIでQRコード生成（無料・登録不要）
+        const qrCodeUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(appUrl);
+
+        document.getElementById('qrcode').src = qrCodeUrl;
+    </script>
+</body>
+
+</html>

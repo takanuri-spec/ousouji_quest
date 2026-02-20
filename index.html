@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>末井家 年末大掃除クエスト</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ログイン画面 -->
+    <div id="login-screen" class="screen active">
+        <div class="login-content">
+            <div class="retro-frame">
+                <h1 class="title pixel-title">🏠 末井家</h1>
+                <h2 class="subtitle pixel-subtitle">年末大掃除クエスト</h2>
+                <div class="pixel-line"></div>
+                <p class="description">▶ なまえを いれてね！</p>
+                <div class="login-form">
+                    <input type="text" id="player-name" placeholder="なまえ" maxlength="10">
+                    <button id="login-btn" class="btn-login pixel-btn">さんかする</button>
+                </div>
+                <div class="family-members">
+                    <p>▶ または えらんでね：</p>
+                    <div class="quick-login-buttons">
+                        <button class="btn-quick-login pixel-btn-small" data-name="おとうさん">👨おとうさん</button>
+                        <button class="btn-quick-login pixel-btn-small" data-name="おかあさん">👩おかあさん</button>
+                        <button class="btn-quick-login pixel-btn-small" data-name="長女">👧ちょうじょ</button>
+                        <button class="btn-quick-login pixel-btn-small" data-name="次女">👧じじょ</button>
+                        <button class="btn-quick-login pixel-btn-small" data-name="三女">👶さんじょ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- メイン画面（リーダーボード付き） -->
+    <div id="main-screen" class="screen">
+        <header class="header retro-header">
+            <div class="user-info">
+                <span class="pixel-text">🎮</span>
+                <span id="current-user-name" class="pixel-text">ユーザー</span>
+                <span id="current-user-points" class="user-points pixel-points">0 pt</span>
+            </div>
+            <button id="logout-btn" class="btn-logout pixel-btn-small">ログアウト</button>
+        </header>
+
+        <!-- リーダーボード -->
+        <div class="leaderboard-section retro-box">
+            <h2 class="pixel-header">🏆 ポイントランキング</h2>
+            <div id="leaderboard" class="leaderboard">
+                <!-- ランキングはJSで動的生成 -->
+            </div>
+        </div>
+
+        <!-- ナビゲーションボタン -->
+        <div class="nav-buttons">
+            <button id="goto-stages-btn" class="btn-nav btn-primary pixel-btn">🧹 そうじを はじめる</button>
+            <button id="goto-history-btn" class="btn-nav btn-secondary pixel-btn">📋 じぶんの きろく</button>
+            <button id="reset-btn" class="btn-nav btn-danger pixel-btn">🗑️ データリセット</button>
+        </div>
+    </div>
+
+    <!-- ステージ選択画面 -->
+    <div id="stage-select-screen" class="screen">
+        <header class="header retro-header">
+            <button id="back-to-main-btn" class="btn-back pixel-btn-small">◀ もどる</button>
+            <h1 class="pixel-text">ステージ せんたく</h1>
+            <div class="progress pixel-progress">
+                <span id="completed-count">0</span> / <span id="total-count">16</span>
+            </div>
+        </header>
+        
+        <main class="stage-grid">
+            <!-- ステージはJavaScriptで動的に生成 -->
+        </main>
+    </div>
+
+    <!-- タスク一覧画面 -->
+    <div id="task-screen" class="screen">
+        <header class="header retro-header">
+            <button id="back-btn" class="btn-back pixel-btn-small">◀ もどる</button>
+            <h1 id="stage-title" class="pixel-text">ステージ名</h1>
+        </header>
+        
+        <main class="task-list">
+            <!-- タスクはJavaScriptで動的に生成 -->
+        </main>
+    </div>
+
+    <!-- 履歴画面 -->
+    <div id="history-screen" class="screen">
+        <header class="header retro-header">
+            <button id="back-to-main-btn2" class="btn-back pixel-btn-small">◀ もどる</button>
+            <h1 class="pixel-text">📋 そうじの きろく</h1>
+        </header>
+        
+        <div class="history-summary">
+            <div class="summary-card retro-box">
+                <span class="summary-label">ごうけい ポイント</span>
+                <span id="history-total-points" class="summary-value pixel-points">0 pt</span>
+            </div>
+            <div class="summary-card retro-box">
+                <span class="summary-label">かんりょう タスク</span>
+                <span id="history-task-count" class="summary-value pixel-points">0 こ</span>
+            </div>
+        </div>
+        
+        <div class="history-table-container retro-box">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>タスク</th>
+                        <th>にちじ</th>
+                        <th>ポイント</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table-body">
+                    <!-- 履歴はJSで動的生成 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- タスク詳細モーダル -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content retro-box">
+            <h2 id="modal-task-title" class="pixel-header">タスク名</h2>
+            <div class="task-details">
+                <p><strong>📝 やること：</strong></p>
+                <p id="modal-task-description">説明</p>
+                <p><strong>🧹 ひつようなもの：</strong></p>
+                <p id="modal-task-items">アイテム</p>
+                <p><strong>⏱️ めやす じかん：</strong></p>
+                <p id="modal-task-time">時間</p>
+                <p><strong>⭐ ポイント：</strong></p>
+                <p id="modal-task-points" class="points-display pixel-points">0 pt</p>
+            </div>
+            <div class="modal-buttons">
+                <button id="modal-close-btn" class="btn-secondary pixel-btn">とじる</button>
+                <button id="modal-complete-btn" class="btn-complete pixel-btn">かんりょう！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 完了演出 -->
+    <div id="complete-overlay" class="overlay">
+        <div class="complete-content">
+            <div class="complete-stamp">✅</div>
+            <h2 class="pixel-title">QUEST CLEAR!</h2>
+            <p class="earned-points pixel-points">+<span id="earned-points-value">0</span> pt</p>
+            <button id="complete-ok-btn" class="btn-ok pixel-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- エンディング画面 -->
+    <div id="ending-screen" class="screen">
+        <div class="ending-content">
+            <h1 class="pixel-title">🎉 CONGRATULATIONS! 🎉</h1>
+            <h2 class="pixel-subtitle">ぜんステージ クリア！</h2>
+            <p>すえいけが ピカピカに なりました！</p>
+            <div class="fireworks">✨🎊✨</div>
+            <button id="restart-btn" class="btn-restart pixel-btn">メインに もどる</button>
+        </div>
+    </div>
+
+    <!-- リセット確認モーダル -->
+    <div id="reset-modal" class="modal">
+        <div class="modal-content retro-box">
+            <h2 class="pixel-header">⚠️ データリセット</h2>
+            <p style="text-align:center;margin-bottom:20px;">パスワードを いれてね</p>
+            <input type="password" id="reset-password" class="reset-input" placeholder="パスワード" maxlength="4">
+            <div class="modal-buttons">
+                <button id="reset-cancel-btn" class="btn-secondary pixel-btn">やめる</button>
+                <button id="reset-confirm-btn" class="btn-danger pixel-btn">リセット</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK (CDN) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    
+    <!-- アプリのスクリプト -->
+    <script src="data.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
