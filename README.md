@@ -69,17 +69,61 @@ Node.js = JavaScriptをPC上で動かすための土台
 
 ```
 cleaning-stamp-card/
-├── index.html        ← 画面の構造
-├── style.css         ← デザイン（レトロゲーム風）
-├── app.js            ← アプリの動作ロジック
-├── data.js           ← ステージ・タスクのデータ
-├── firebase-config.js ← Firebase接続設定
-├── stages.md         ← タスク編集用（人間が読みやすい形式）
-├── qrcode.html       ← QRコード表示ページ
-├── firebase.json     ← Firebase Hosting設定
-├── .firebaserc       ← Firebaseプロジェクト設定
-└── README.md         ← このファイル
+├── index.html                    ← 画面の構造
+├── style.css                     ← デザイン（レトロゲーム風）
+├── app.js                        ← アプリの動作ロジック
+├── data.js                       ← ステージ・タスクのデータ
+├── firebase-config.js            ← Firebase接続設定 ※gitignore（各自で作成）
+├── firebase-config.template.js   ← firebase-config.js の記入見本
+├── stages.md                     ← タスク編集用（人間が読みやすい形式）
+├── qrcode.html                   ← QRコード表示ページ
+├── firebase.json                 ← Firebase Hosting設定
+├── .firebaserc                   ← Firebaseプロジェクト設定
+└── README.md                     ← このファイル
 ```
+
+---
+
+## 🚀 初回セットアップ（リポジトリをクローンした後）
+
+### 1. リポジトリをクローン
+
+```bash
+git clone https://github.com/takanuri-spec/ousouji_quest.git
+cd ousouji_quest
+```
+
+### 2. Firebase設定ファイルを作成
+
+`firebase-config.js` はAPIキーを含むため git 管理外です。テンプレートからコピーして作成します:
+
+```bash
+cp firebase-config.template.js firebase-config.js
+```
+
+### 3. 実際の値を書き込む
+
+`firebase-config.js` を開き、`YOUR_API_KEY` などのプレースホルダーを実際の値に書き換えます。
+
+値の確認場所:
+```
+Firebase Console → oosouji-quest
+→ ⚙️ プロジェクトの設定 → 全般タブ
+→「マイアプリ」→「SDK の設定と構成」
+```
+
+書き換え後のイメージ:
+```javascript
+const firebaseConfig = {
+    apiKey: "（Firebase Consoleから取得）",
+    authDomain: "oosouji-quest.firebaseapp.com",
+    databaseURL: "https://oosouji-quest-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "oosouji-quest",
+    // ...
+};
+```
+
+> **注意**: `firebase-config.js` は `.gitignore` に含まれているため、誤って git にコミットされることはありません。
 
 ---
 
@@ -183,13 +227,15 @@ firebase deploy --only hosting
 ## 🔥 Firebase設定情報
 
 ```javascript
-// firebase-config.js に記載済み
+// firebase-config.js に記載（git管理外）
 projectId: "oosouji-quest"
 databaseURL: "https://oosouji-quest-default-rtdb.asia-southeast1.firebasedatabase.app"
 ```
 
 **Firebaseコンソール:**
 https://console.firebase.google.com/project/oosouji-quest
+
+> APIキーなどの認証情報は Firebase Console のプロジェクト設定から確認してください。
 
 ---
 
